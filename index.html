@@ -882,6 +882,50 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
     "sb_publishable_cil4zv6JGWv3Y4h0HkOM0w_efZtxE_w"
   );
 </script>
+ <script>
+const form = document.getElementById('apex-register-form');
+
+if (form) {
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const name = form.querySelector('input[type="text"]').value.trim();
+    const email = form.querySelector('input[type="email"]').value.trim();
+    const password = form.querySelector('input[type="password"]').value;
+    const phone = form.querySelector('input[type="tel"]').value.trim();
+    const accountType = form.querySelector('select').value;
+
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = 'REGISTERING...';
+
+    try {
+      const { error } = await window.apexSupabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name,
+            phone: phone,
+            account_type: accountType
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      alert('Registration submitted! Check your email.');
+      form.reset();
+
+    } catch (error) {
+      alert('Registration error: ' + error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'REGISTER';
+    }
+  });
+}
+</script>
 <script>
 
 
