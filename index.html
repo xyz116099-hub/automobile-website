@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Apex Automotive - Automobile engineering, manufacturing, quality and innovation.">
+<title>APEX AUTOMOTIVE | Engineering Excellence</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#0b1016;color:#fff;line-height:1.6}
+:root{--gold:#d6ad62;--muted:#aab2bc}
+header{position:sticky;top:0;z-index:10;background:#101820ee;border-bottom:1px solid #303943;padding:17px 7%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:22px}
+nav a{color:#fff;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{min-height:590px;display:flex;align-items:center;padding:90px 8%;background:linear-gradient(90deg,#070b11 10%,#070b11c9 55%,transparent),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800') center/cover}
+.hero-content{max-width:650px}
+.tag{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,7vw,75px);line-height:1.1;margin:20px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#d0d5da;max-width:520px;margin-bottom:28px}
+.btn{display:inline-block;background:var(--gold);color:#101820;padding:13px 24px;text-decoration:none;font-weight:bold;border-radius:3px}
+.btn:hover{background:white}
+section{padding:85px 8%}
+.section-tag{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+h2{font-size:36px;margin:12px 0 18px}
+.intro{color:var(--muted);max-width:700px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#151e28;border:1px solid #293541;padding:26px;border-radius:5px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card h3{color:var(--gold);margin:12px 0}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:30px}
+.about{background:#111922}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.stat strong{font-size:28px;color:var(--gold);display:block}
+.stat small{color:var(--muted)}
+.vehicle{background:#151e28;overflow:hidden;border-radius:5px}
+.vehicle img{width:100%;height:190px;object-fit:cover}
+.vehicle div{padding:20px}
+.vehicle p{color:var(--muted);font-size:14px}
+.quality{background:#111922}
+.process{border-left:2px solid var(--gold);padding-left:24px;margin:22px 0}
+.process h3{color:var(--gold)}
+.process p{color:var(--muted);font-size:14px}
+.sop{border-top:3px solid var(--gold)}
+.sop small{color:var(--gold);letter-spacing:1px}
+.contact{background:#151e28}
+form{max-width:650px;display:grid;gap:15px}
+input,textarea,select{width:100%;padding:14px;background:#0b1016;border:1px solid #35404b;color:white;border-radius:3px;font:inherit}
+textarea{min-height:120px}
+button{cursor:pointer;border:0}
+form button{padding:14px;background:var(--gold);font-weight:bold}
+#message{color:var(--gold);font-size:14px}
+footer{padding:35px 8%;background:#070b10;color:var(--muted);text-align:center;font-size:13px}
+footer strong{color:var(--gold)}
+@media(max-width:800px){
+ header{padding:15px 5%}
+ .menu{display:block}
+ nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#101820;padding:22px;flex-direction:column}
+ nav.show{display:flex}
+ .hero{min-height:530px;padding:70px 6%}
+ section{padding:65px 6%}
+ .grid{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">APEX<span>.</span></div>
+ <button class="menu" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#vehicles">VEHICLES</a>
+  <a href="#engineering">ENGINEERING</a>
+  <a href="#quality">QUALITY & SOP</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">AUTOMOTIVE ENGINEERING & INNOVATION</div>
+  <h1>ENGINEERED FOR <span>EXCELLENCE.</span></h1>
+  <p>Driving the future through precision engineering, advanced manufacturing, uncompromising quality and sustainable mobility.</p>
+  <a class="btn" href="#about">DISCOVER APEX →</a>
+ </div>
+</section>
+
+<section id="about" class="about">
+ <div class="about-grid">
+  <div>
+   <div class="section-tag">WHO WE ARE</div>
+   <h2>Building Tomorrow's Mobility</h2>
+   <p class="intro">APEX Automotive is a conceptual automobile engineering and manufacturing brand focused on innovation, operational excellence and customer satisfaction.</p>
+   <p class="intro">Our approach combines engineering discipline, quality management and responsible manufacturing to create better mobility solutions.</p>
+   <div class="stats">
+    <div class="stat"><strong>100%</strong><small>Quality Focus</small></div>
+    <div class="stat"><strong>360°</strong><small>Engineering</small></div>
+    <div class="stat"><strong>Future</strong><small>Driven</small></div>
+   </div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900" alt="Automotive engineering workshop">
+ </div>
+</section>
+
+<section id="vehicles">
+ <div class="section-tag">OUR PORTFOLIO</div>
+ <h2>Mobility Solutions</h2>
+ <p class="intro">Explore our conceptual range of automotive platforms and future mobility solutions.</p>
+ <div class="grid">
+  <article class="vehicle">
+   <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700" alt="Sports car">
+   <div><h3>Performance Vehicles</h3><p>Designed around driving dynamics, precision and performance.</p></div>
+  </article>
+  <article class="vehicle">
+   <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700" alt="Luxury vehicle">
+   <div><h3>Premium Mobility</h3><p>Comfort, safety and intelligent automotive experiences.</p></div>
+  </article>
+  <article class="vehicle">
+   <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700" alt="Electric vehicle charging">
+   <div><h3>Electric Mobility</h3><p>Exploring cleaner and more sustainable transportation.</p></div>
+  </article>
+ </div>
+</section>
+
+<section id="engineering" class="about">
+ <div class="section-tag">ENGINEERING & TECHNOLOGY</div>
+ <h2>Innovation Through Engineering</h2>
+ <p class="intro">Our engineering framework brings together product development, process control and continuous improvement.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">⚙️</div><h3>Product Engineering</h3><p>Concept development, design validation and product optimization.</p></div>
+  <div class="card"><div class="icon">🏭</div><h3>Manufacturing</h3><p>Production planning, process monitoring and operational efficiency.</p></div>
+  <div class="card"><div class="icon">🔬</div><h3>Research & Development</h3><p>Innovation, testing, evaluation and continuous improvement.</p></div>
+ </div>
+</section>
+
+<section id="quality" class="quality">
+ <div class="section-tag">OPERATIONAL EXCELLENCE</div>
+ <h2>Quality Assurance & SOP Management</h2>
+ <p class="intro">A structured approach to standard operating procedures, process compliance, traceability and continual improvement.</p>
+ <div class="grid">
+  <div class="card sop"><small>QMS / 01</small><h3>Quality Management</h3><p>Inspection planning, non-conformance control, corrective actions and quality records.</p></div>
+  <div class="card sop"><small>PRODUCTION / 02</small><h3>Standard Operating Procedures</h3><p>Controlled work instructions, responsibilities, process steps and revision management.</p></div>
+  <div class="card sop"><small>EHS / 03</small><h3>Safety & Environment</h3><p>Workplace safety, risk awareness, emergency preparedness and environmental controls.</p></div>
+ </div>
+ <div style="margin-top:40px">
+  <h2 style="font-size:26px">Our Process Framework</h2>
+  <div class="process"><h3>01. Planning</h3><p>Define requirements, responsibilities and process objectives.</p></div>
+  <div class="process"><h3>02. Execution</h3><p>Perform operations according to approved procedures and work instructions.</p></div>
+  <div class="process"><h3>03. Inspection</h3><p>Verify outputs, record results and identify deviations.</p></div>
+  <div class="process"><h3>04. Improvement</h3><p>Apply corrective actions and monitor process effectiveness.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="section-tag">OUR COMMITMENT</div>
+ <h2>Our Core Values</h2>
+ <div class="grid">
+  <div class="card"><h3>Quality First</h3><p>Consistent attention to product and process quality.</p></div>
+  <div class="card"><h3>Customer Focus</h3><p>Understanding needs and building lasting trust.</p></div>
+  <div class="card"><h3>Continuous Improvement</h3><p>Learning, innovation and measurable progress.</p></div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="section-tag">GET IN TOUCH</div>
+ <h2>Let's Connect</h2>
+ <p class="intro">Have a business inquiry or want to learn more about our automotive vision? Contact us.</p>
+ <form id="contactForm">
+  <input type="text" placeholder="Your Name" required>
+  <input type="email" placeholder="Your Email" required>
+  <select required>
+   <option value="">Select Inquiry Type</option>
+   <option>Business Inquiry</option>
+   <option>Products & Services</option>
+   <option>Engineering</option>
+   <option>Other</option>
+  </select>
+  <textarea placeholder="Write your message..." required></textarea>
+  <button type="submit">SUBMIT INQUIRY</button>
+  <p id="message"></p>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div class="logo">APEX<span>.</span></div>
+ <p>Engineering Excellence | Quality | Innovation</p>
+ <p>© <span id="year"></span> APEX Automotive. Concept website.</p>
+ <p>Replace sample company details with verified business information before launch.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.querySelectorAll("nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.querySelector("nav").classList.remove("show");
+ });
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("message").textContent=
+ "Thank you! This is a demo form. Connect an email or form service to receive inquiries.";
+ this.reset();
+});
+</script>
+
+</body>
+</html>
