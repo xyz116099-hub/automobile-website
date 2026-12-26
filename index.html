@@ -436,5 +436,91 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
 
   </div>
 </section>
+ <section id="rsa" style="background:#111;color:#fff;padding:60px 8%;">
+
+  <h2 style="color:#d4af37;text-align:center;">
+    APEX RSA – ROADSIDE ASSISTANCE
+  </h2>
+
+  <p style="text-align:center;">
+    Reliable roadside support for vehicle owners and drivers.
+  </p>
+
+  <div style="line-height:1.8;margin-top:30px;">
+
+    <h3 style="color:#d4af37;">Our Services</h3>
+
+    <h4>01. Vehicle Breakdown Assistance</h4>
+    <p>Support for vehicles that stop working during a journey.</p>
+
+    <h4>02. Emergency Towing</h4>
+    <p>Connect with towing providers to transport disabled vehicles.</p>
+
+    <h4>03. Flat Tyre Assistance</h4>
+    <p>Request help with punctures and tyre replacement.</p>
+
+    <h4>04. Battery Assistance</h4>
+    <p>Request battery inspection and jump-start support.</p>
+
+    <h4>05. Emergency Fuel Assistance</h4>
+    <p>Request assistance when a vehicle runs out of fuel.</p>
+
+    <h4>06. Mechanical Assistance</h4>
+    <p>Connect with mechanics for roadside vehicle problems.</p>
+
+    <h3 style="color:#d4af37;margin-top:30px;">
+      Request Roadside Assistance
+    </h3>
+
+    <form action="mailto:apexautomotive@example.com"
+      method="post" enctype="text/plain">
+
+      <label>Your Name</label><br>
+      <input type="text" name="Name" required
+        style="width:100%;padding:12px;margin:8px 0;"><br>
+
+      <label>Mobile Number</label><br>
+      <input type="tel" name="Mobile" required
+        style="width:100%;padding:12px;margin:8px 0;"><br>
+
+      <label>Vehicle Model</label><br>
+      <input type="text" name="Vehicle" required
+        style="width:100%;padding:12px;margin:8px 0;"><br>
+
+      <label>Current Location</label><br>
+      <input type="text" name="Location" required
+        placeholder="Enter your location"
+        style="width:100%;padding:12px;margin:8px 0;"><br>
+
+      <label>Assistance Required</label><br>
+      <select name="Service" required
+        style="width:100%;padding:12px;margin:8px 0;">
+        <option value="">Select a service</option>
+        <option>Vehicle Breakdown</option>
+        <option>Emergency Towing</option>
+        <option>Flat Tyre</option>
+        <option>Battery Assistance</option>
+        <option>Fuel Assistance</option>
+        <option>Mechanical Assistance</option>
+      </select><br>
+
+      <label>Describe Your Problem</label><br>
+      <textarea name="Problem" rows="4"
+        style="width:100%;padding:12px;margin:8px 0;"></textarea><br>
+
+      <button type="submit"
+        style="background:#d4af37;color:#000;padding:14px 25px;border:0;font-weight:bold;">
+        SUBMIT REQUEST
+      </button>
+
+    </form>
+
+    <p style="color:#d4af37;margin-top:20px;">
+      Note: This is a demonstration request form. Live roadside dispatch
+      requires a verified service network and working backend.
+    </p>
+
+  </div>
+</section>
 </body>
 </html>
