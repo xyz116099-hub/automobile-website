@@ -882,6 +882,40 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
     "sb_publishable_cil4zv6JGWv3Y4h0HkOM0w_efZtxE_w"
   );
 </script>
+<script>
+document.querySelector('form').addEventListener('submit', async function(e) {
+  e.preventDefault();
 
+  const inputs = this.querySelectorAll('input');
+  const name = inputs[0].value.trim();
+  const email = inputs[1].value.trim();
+  const password = this.querySelector('input[type="password"]').value;
+  const phone = this.querySelector('input[type="tel"]')?.value || '';
+
+  const button = document.getElementById('register');
+  button.disabled = true;
+  button.textContent = 'Registering...';
+
+  const { data, error } = await window.apexSupabase.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name,
+        phone: phone
+      }
+    }
+  });
+
+  button.disabled = false;
+  button.textContent = 'Register';
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('Registration successful! Please check your email if confirmation is required.');
+  }
+});
+</script>
 </body>
 </html>
