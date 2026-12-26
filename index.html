@@ -883,9 +883,9 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
   );
 </script>
 <script>
-document.querySelector('form').addEventListener('submit', async function(e) {
-  e.preventDefault();
 
+
+ document.getElementById('apex-register-form').addEventListener('submit', async function(e) {
   const inputs = this.querySelectorAll('input');
   const name = inputs[0].value.trim();
   const email = inputs[1].value.trim();
