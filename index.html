@@ -797,5 +797,35 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
   <p>Demo login only. Secure authentication will be connected later.</p>
 </section>
 
+<section style="background:#111;color:white;padding:45px 20px;text-align:center;">
+  <h2>APEX MEMBERSHIP ENQUIRY</h2>
+  <p>Choose a plan and tell us how to contact you.</p>
+
+  <form action="mailto:apexautomotive@example.com" method="post" enctype="text/plain"
+  style="max-width:500px;margin:auto;background:#252525;padding:25px;border-radius:12px;">
+
+    <input type="text" name="Name" placeholder="Full Name" required
+    style="width:100%;padding:13px;margin:8px 0;">
+
+    <input type="tel" name="Mobile" placeholder="Mobile Number" required
+    style="width:100%;padding:13px;margin:8px 0;">
+
+    <select name="Membership Plan" required
+    style="width:100%;padding:13px;margin:8px 0;">
+      <option value="">Choose Membership Plan</option>
+      <option>Basic Plan</option>
+      <option>Premium Plan</option>
+      <option>Family Plan</option>
+    </select>
+
+    <button type="submit"
+    style="background:#d4af37;color:black;padding:14px 25px;border:0;border-radius:6px;font-weight:bold;">
+      SEND ENQUIRY
+    </button>
+  </form>
+
+  <p>Demo enquiry form. Online payments and membership activation will be connected later.</p>
+</section>
+
 </body>
 </html>
