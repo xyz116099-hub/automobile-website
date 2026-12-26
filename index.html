@@ -873,5 +873,15 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
   <p>Official contact details will be added before launch.</p>
 </section>
 
+<!-- APEX AUTOMOTIVE DATABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  window.apexSupabase = window.supabase.createClient(
+    "https://cswtuxfosvovuyawfxcp.supabase.co",
+    "sb_publishable_cil4zv6JGWv3Y4h0HkOM0w_efZtxE_w"
+  );
+</script>
+
 </body>
 </html>
