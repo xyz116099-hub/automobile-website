@@ -993,6 +993,22 @@ if (form) {
     BOOK ROADSIDE ASSISTANCE
   </button>
 </section>
+ <section id="customer-profile" style="padding:35px 20px;background:#191919;color:white;text-align:center;">
+  <h2>MY APEX PROFILE</h2>
+
+  <p>Account Type: <span id="profile-account-type">Customer</span></p>
+
+  <input type="tel" id="profile-phone" placeholder="Mobile Number"
+  style="padding:12px;width:90%;max-width:350px;margin:10px;">
+
+  <br>
+
+  <button id="save-profile" style="padding:13px 25px;background:#d4af37;">
+    SAVE PROFILE
+  </button>
+
+  <p id="profile-message"></p>
+</section>
 <script>
 document.getElementById('apex-login-form').addEventListener('submit', async function(e) {
   e.preventDefault();
