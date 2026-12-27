@@ -630,35 +630,38 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
   <h2>BOOK ROADSIDE ASSISTANCE</h2>
   <p>Tell us about your vehicle problem.</p>
 
-  <form action="mailto:apexautomotive@example.com" method="post" enctype="text/plain" style="max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px;">
+<form id="apex-rsa-form" style="max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px;">
 
-    <input type="text" name="Name" placeholder="Your Full Name" required style="width:100%;padding:13px;margin:8px 0;">
+  <input type="text" id="rsa-name" placeholder="Your Full Name" required style="width:100%;padding:13px;margin:8px 0;">
 
-    <input type="tel" name="Mobile" placeholder="Mobile Number" required style="width:100%;padding:13px;margin:8px 0;">
+  <input type="tel" id="rsa-mobile" placeholder="Mobile Number" required style="width:100%;padding:13px;margin:8px 0;">
 
-    <select name="Vehicle" required style="width:100%;padding:13px;margin:8px 0;">
-      <option value="">Select Vehicle</option>
-      <option>Car</option>
-      <option>Bike</option>
-      <option>Scooter</option>
-      <option>Other</option>
-    </select>
+  <select id="rsa-vehicle" required style="width:100%;padding:13px;margin:8px 0;">
+    <option value="">Select Vehicle</option>
+    <option>Car</option>
+    <option>Bike</option>
+    <option>Scooter</option>
+    <option>Other</option>
+  </select>
 
-    <select name="Problem" required style="width:100%;padding:13px;margin:8px 0;">
-      <option value="">Select Problem</option>
-      <option>Vehicle Breakdown</option>
-      <option>Flat Tyre</option>
-      <option>Battery Problem</option>
-      <option>Fuel Problem</option>
-      <option>Towing Required</option>
-      <option>Other</option>
-    </select>
+  <select id="rsa-problem" required style="width:100%;padding:13px;margin:8px 0;">
+    <option value="">Select Problem</option>
+    <option>Vehicle Breakdown</option>
+    <option>Flat Tyre</option>
+    <option>Battery Problem</option>
+    <option>Fuel Problem</option>
+    <option>Towing Required</option>
+    <option>Other</option>
+  </select>
 
-    <input type="text" name="Location" placeholder="Your Location" required style="width:100%;padding:13px;margin:8px 0;">
+  <input type="text" id="rsa-location" placeholder="Your Location" required style="width:100%;padding:13px;margin:8px 0;">
 
-    <button type="submit" style="background:#d4af37;color:black;padding:15px 30px;border:0;border-radius:6px;font-weight:bold;margin-top:12px;">SUBMIT REQUEST</button>
+  <button type="submit" style="background:#d4af37;color:black;padding:15px 30px;border:0;border-radius:6px;font-weight:bold;margin-top:12px;">SUBMIT REQUEST</button>
 
-  </form>
+  <p id="rsa-message"></p>
+</form>
+
+
 
   <p>Demo booking form. Live service dispatch will require a working backend and verified service partners.</p>
 </section>
