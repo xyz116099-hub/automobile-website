@@ -1066,5 +1066,53 @@ window.apexSupabase.auth.onAuthStateChange(() => {
   loadApexDashboard();
 });
 </script>
+ <script>
+document.getElementById('save-profile').addEventListener('click', async function() {
+  const message = document.getElementById('profile-message');
+  const phone = document.getElementById('profile-phone').value.trim();
+
+  message.textContent = 'Saving...';
+
+  const { data: { user }, error: authError } =
+    await window.apexSupabase.auth.getUser();
+
+  if (authError || !user) {
+    message.textContent = 'Please log in first.';
+    return;
+  }
+
+  const { error } = await window.apexSupabase
+    .from('profiles')
+    .update({ phone: phone })
+    .eq('id', user.id);
+
+  if (error) {
+    message.textContent = error.message;
+  } else {
+    message.textContent = 'Profile updated successfully!';
+  }
+});
+
+async function loadApexProfile() {
+  const { data: { user } } =
+    await window.apexSupabase.auth.getUser();
+
+  if (!user) return;
+
+  const { data } = await window.apexSupabase
+    .from('profiles')
+    .select('phone, account_type')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (data) {
+    document.getElementById('profile-phone').value = data.phone || '';
+    document.getElementById('profile-account-type').textContent =
+      data.account_type || 'Customer';
+  }
+}
+
+loadApexProfile();
+</script>
 </body>
 </html>
