@@ -1017,5 +1017,38 @@ document.getElementById('apex-logout').addEventListener('click', async function(
   alert(error ? error.message : 'You have logged out.');
 });
 </script>
+ <script>
+async function loadApexDashboard() {
+  const dashboard = document.getElementById('customer-dashboard');
+  const nameElement = document.getElementById('customer-name');
+  const emailElement = document.getElementById('customer-email');
+
+  dashboard.style.display = 'none';
+
+  const { data: { user }, error } =
+    await window.apexSupabase.auth.getUser();
+
+  if (error || !user) return;
+
+  emailElement.textContent = user.email;
+
+  const { data: profile } = await window.apexSupabase
+    .from('profiles')
+    .select('full_name, account_type')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  nameElement.textContent =
+    'Welcome, ' + (profile?.full_name || 'Customer');
+
+  dashboard.style.display = 'block';
+}
+
+loadApexDashboard();
+
+window.apexSupabase.auth.onAuthStateChange(() => {
+  loadApexDashboard();
+});
+</script>
 </body>
 </html>
