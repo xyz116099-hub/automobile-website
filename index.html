@@ -983,7 +983,16 @@ if (form) {
     LOGOUT
   </button>
 </section>
+<section id="customer-dashboard" style="padding:40px 20px;background:#111;color:white;text-align:center;">
+  <h2>APEX CUSTOMER DASHBOARD</h2>
+  <h3 id="customer-name">Welcome, Customer</h3>
+  <p id="customer-email"></p>
+  <p>Welcome to your APEX Automotive account.</p>
 
+  <button onclick="window.location.href='#rsa'">
+    BOOK ROADSIDE ASSISTANCE
+  </button>
+</section>
 <script>
 document.getElementById('apex-login-form').addEventListener('submit', async function(e) {
   e.preventDefault();
