@@ -1117,5 +1117,43 @@ async function loadApexProfile() {
 
 loadApexProfile();
 </script>
+ 
+<script>
+document.getElementById('apex-rsa-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById('rsa-message');
+  message.textContent = 'Submitting request...';
+
+  const { data: { user }, error: authError } =
+    await window.apexSupabase.auth.getUser();
+
+  if (authError || !user) {
+    message.textContent = 'Please log in before booking.';
+    return;
+  }
+
+  const booking = {
+    customer_id: user.id,
+    name: document.getElementById('rsa-name').value.trim(),
+    phone: document.getElementById('rsa-mobile').value.trim(),
+    vehicle_type: document.getElementById('rsa-vehicle').value,
+    issue: document.getElementById('rsa-problem').value,
+    location: document.getElementById('rsa-location').value.trim()
+  };
+
+  const { error } = await window.apexSupabase
+    .from('bookings')
+    .insert([booking]);
+
+  if (error) {
+    message.textContent = 'Booking failed: ' + error.message;
+  } else {
+    message.textContent = 'RSA request submitted successfully!';
+    document.getElementById('apex-rsa-form').reset();
+  }
+});
+</script>
+
 </body>
 </html>
