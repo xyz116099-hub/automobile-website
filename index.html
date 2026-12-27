@@ -964,5 +964,49 @@ if (form) {
   }
 });
 </script>
+ <section id="customer-login" style="padding:40px 20px;text-align:center;background:#111;color:white;">
+  <h2>CUSTOMER LOGIN</h2>
+
+  <form id="apex-login-form" style="max-width:400px;margin:auto;">
+    <input type="email" id="login-email" placeholder="Email Address" required
+    style="width:100%;padding:13px;margin:8px 0;">
+
+    <input type="password" id="login-password" placeholder="Password" required
+    style="width:100%;padding:13px;margin:8px 0;">
+
+    <button type="submit" style="padding:13px 25px;background:#d4af37;">
+      LOGIN
+    </button>
+  </form>
+
+  <button id="apex-logout" style="padding:12px 20px;margin-top:15px;">
+    LOGOUT
+  </button>
+</section>
+
+<script>
+document.getElementById('apex-login-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  const { data, error } = await window.apexSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('Welcome to APEX Automotive!');
+  }
+});
+
+document.getElementById('apex-logout').addEventListener('click', async function() {
+  const { error } = await window.apexSupabase.auth.signOut();
+  alert(error ? error.message : 'You have logged out.');
+});
+</script>
 </body>
 </html>
