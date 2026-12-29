@@ -1199,5 +1199,48 @@ if (rsaForm) {
   });
 }
 </script>
+ <section id="forgot-password" style="padding:35px 20px;background:#111;color:white;text-align:center;">
+  <h2>RESET YOUR PASSWORD</h2>
+
+  <input
+    type="email"
+    id="reset-email"
+    placeholder="Enter your registered email"
+    required
+    style="padding:12px;width:90%;max-width:350px;margin:10px;"
+  >
+
+  <br>
+
+  <button
+    id="reset-password-button"
+    style="padding:13px 25px;background:#d4af37;">
+    SEND RESET EMAIL
+  </button>
+
+  <p id="reset-message"></p>
+</section>
+
+<script>
+document.getElementById('reset-password-button')
+.addEventListener('click', async function() {
+  const email = document.getElementById('reset-email').value.trim();
+  const message = document.getElementById('reset-message');
+
+  if (!email) {
+    message.textContent = 'Please enter your registered email.';
+    return;
+  }
+
+  const { error } = await window.apexSupabase.auth
+    .resetPasswordForEmail(email, {
+      redirectTo: 'https://xyz116099-hub.github.io/automobile-website/'
+    });
+
+  message.textContent = error
+    ? error.message
+    : 'Password reset email sent. Check your inbox.';
+});
+</script>
 </body>
 </html>
