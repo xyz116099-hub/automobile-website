@@ -1149,6 +1149,55 @@ document.getElementById('apex-rsa-form').addEventListener('submit', async functi
   }
 });
 </script>
+<script>
+const rsaForm = document.getElementById('apex-rsa-service-form');
 
+if (rsaForm) {
+  rsaForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    let message = rsaForm.querySelector('#rsa-message');
+
+    if (!message) {
+      message = document.createElement('p');
+      message.id = 'rsa-message';
+      rsaForm.appendChild(message);
+    }
+
+    message.textContent = 'Submitting request...';
+
+    const { data: { user }, error: authError } =
+      await window.apexSupabase.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = 'Please log in before booking.';
+      return;
+    }
+
+    const booking = {
+      customer_id: user.id,
+      name: rsaForm.elements['Name'].value.trim(),
+      phone: rsaForm.elements['Mobile'].value.trim(),
+      vehicle_type: rsaForm.elements['Vehicle'].value.trim(),
+      location: rsaForm.elements['Location'].value.trim(),
+      issue:
+        rsaForm.elements['Service'].value +
+        ' - ' +
+        rsaForm.elements['Problem'].value.trim()
+    };
+
+    const { error } = await window.apexSupabase
+      .from('bookings')
+      .insert([booking]);
+
+    if (error) {
+      message.textContent = 'Booking failed: ' + error.message;
+    } else {
+      message.textContent = 'RSA request submitted successfully!';
+      rsaForm.reset();
+    }
+  });
+}
+</script>
 </body>
 </html>
